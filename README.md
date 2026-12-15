@@ -41,9 +41,9 @@ cb_push(&cb, 5);        /* succeeds: reuses the freed slot */
 | `cb_pop(cb, &data)` | Remove the oldest byte; `CB_ERR_EMPTY` if there is none |
 | `cb_is_full(cb)` / `cb_is_empty(cb)` | Return 1 or 0 |
 | `cb_count(cb)` | Number of bytes currently stored |
-| `cb_free_space`  | with capacity 3 and 1 byte stored, the function returns 2 |
+| `cb_free_space(cb)`  | No of bytes that can still be pushed (capacity − count); e.g. capacity 3 with 1 stored returns 2 |
 
-Functions that can fail return a `cb_status_t`: `CB_OK`, `CB_ERR_NULL`, `CB_ERR_FULL` or `CB_ERR_EMPTY`.
+functions that can fail return a `cb_status_t`: `CB_OK`, `CB_ERR_NULL`, `CB_ERR_FULL` or `CB_ERR_EMPTY`.
 
 ## How it works
 
