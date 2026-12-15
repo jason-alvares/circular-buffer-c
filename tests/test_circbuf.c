@@ -67,6 +67,15 @@ int main(void)
     CHECK(cb_push(NULL, 1) == CB_ERR_NULL);
     CHECK(cb_pop(&cb, NULL) == CB_ERR_NULL);
 
+    /* Free space: buffer is empty here, capacity 3 */
+    CHECK(cb_free_space(&cb) == 3);
+    CHECK(cb_push(&cb, 1) == CB_OK);
+    CHECK(cb_free_space(&cb) == 2);
+    CHECK(cb_push(&cb, 2) == CB_OK);
+    CHECK(cb_push(&cb, 3) == CB_OK);
+    CHECK(cb_free_space(&cb) == 0);
+    CHECK(cb_free_space(NULL) == 0);
+
     if (failures == 0) {
         printf("All tests passed (%d checks)\n", checks);
         return 0;
