@@ -8,7 +8,7 @@ A fixed-size circular (ring) buffer for bytes, written in C. It uses no dynamic 
 make test
 ```
 
-Expected output: `All tests passed (31 checks)`
+Expected output: `All tests passed (38 checks)`
 
 Requires `gcc` and `make`. Run `make clean` to delete build output.
 
@@ -41,6 +41,7 @@ cb_push(&cb, 5);        /* succeeds: reuses the freed slot */
 | `cb_pop(cb, &data)` | Remove the oldest byte; `CB_ERR_EMPTY` if there is none |
 | `cb_is_full(cb)` / `cb_is_empty(cb)` | Return 1 or 0 |
 | `cb_count(cb)` | Number of bytes currently stored |
+| `cb_free_space`  | with capacity 3 and 1 byte stored, the function returns 2 |
 
 Functions that can fail return a `cb_status_t`: `CB_OK`, `CB_ERR_NULL`, `CB_ERR_FULL` or `CB_ERR_EMPTY`.
 
