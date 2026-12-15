@@ -1,4 +1,6 @@
-# circular-buffer-c
+git add README.md
+git commit -m "Fix cb_free_space row in README API table"
+git push -u origin docs/fix-api-row# circular-buffer-c
 
 A fixed-size circular (ring) buffer for bytes, written in C. It uses no dynamic memory: the caller supplies the storage array, which is how buffers are usually done on microcontrollers.
 
