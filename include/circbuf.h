@@ -34,5 +34,6 @@ cb_status_t cb_pop(circbuf_t *cb, uint8_t *data);
 int    cb_is_full(const circbuf_t *cb);
 int    cb_is_empty(const circbuf_t *cb);
 size_t cb_count(const circbuf_t *cb);
+size_t cb_free_space(const circbuf_t *cb);
 
 #endif /* CIRCBUF_H */

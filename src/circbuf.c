@@ -59,3 +59,8 @@ size_t cb_count(const circbuf_t *cb)
 {
     return (cb == NULL) ? 0 : cb->count;
 }
+
+size_t cb_free_space(const circbuf_t *cb)
+{
+    return (cb == NULL) ? 0 : (cb->capacity - cb->count);
+}
